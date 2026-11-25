@@ -594,7 +594,7 @@ function calculate_gas_optical_depth_profiles!(
                     $(swin). Gas optical depth values for some spectral points \
                     will be zero. Spectral bounds follow:"
                 
-                @debug "[OPT] $(this_spec): $(this_spec.ww[1]) <-> $(this_spec.ww[end]) [$(this_spec.ww_unit)]"
+                @debug "[OPT] Spectroscopy bounds: $(this_spec.ww[1]) <-> $(this_spec.ww[end]) [$(this_spec.ww_unit)]"
                 @debug "[OPT] $(swin): $(swin.ww_grid[1]) <-> $(swin.ww_grid[end])"
 
             end
