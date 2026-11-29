@@ -1127,7 +1127,7 @@ function _lsi_correct_stokes!(
                 ε_interpolant_linear[s](τ_array[idx], x_array[idx])
         end
         for idx in idx_large
-            stokes_error.S[idx_large, s] .=
+            stokes_error.S[idx, s] .=
                 ε_interpolant_log[s](log(τ_array[idx]), x_array[idx])
         end
     end
