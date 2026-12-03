@@ -391,7 +391,7 @@ function TSISSolarModel(
 
         # Turn irradiance into W/m^2/cm^-1 and reverse
         # array order to make them in increasing wavenumbers
-        @views irradiance[:] ./= (1e4 ./ ww[:]) .^ 2
+        @views irradiance[:] .*= (ww[:] .^ 2) ./ 1e4
         reverse!(irradiance)
         # Set the new irradiance units
         irradiance_unit = u"W/m^2/cm^-1"
