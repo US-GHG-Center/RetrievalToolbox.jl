@@ -397,7 +397,7 @@ function TSISSolarModel(
         irradiance_unit = u"W/m^2/cm^-1"
 
         # Turn µm into cm^-1
-        wavenumber_to_wavelength!(ww, ww, ww_unit)
+        wavelength_to_wavenumber!(ww, ww, ww_unit)
         # and ..reverse array
         reverse!(ww)
         ww_unit = u"cm^-1"
