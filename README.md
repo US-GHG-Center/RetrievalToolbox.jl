@@ -9,6 +9,10 @@ RetrievalToolbox was developed at the Earth System Science Interdisciplinary Cen
 
 ## Recent noteworthy changes
 
+### 0.5.1
+
+Small fixes: solar model unit bugfix, spectroscopy calculation bugfix for cases in which spectral grid is not aligned with underlying tables, LSI bugfix
+
 ### 0.5.0
 
 New `TemperatureProfileSVE` state vector element type for retrieving temperature profiles (documentation coming soon). Retrieving a full temperature profile requires the meteorological pressure grid to be exactly the same as the retrieval pressure grid.

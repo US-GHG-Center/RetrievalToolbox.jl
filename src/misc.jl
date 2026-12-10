@@ -645,3 +645,78 @@ function W_to_ph(L_in, ν::Unitful.Wavenumber)
     return L_in / (ν * PLANCK * SPEED_OF_LIGHT) |> u"ph/s/m^2/sr/(cm^-1)"
 
 end
+
+"""
+    wavelength_to_wavenumber(
+        λ::Unitful.Length
+    ) -> Unitful quantity with units cm⁻¹
+
+Converts `λ` into a wavenumber in units of cm⁻¹ and returns 
+"""
+function wavelength_to_wavenumber(λ::Unitful.Length)
+
+    return uconvert(u"cm^-1", 1 / λ) 
+
+end
+
+"""
+    wavelength_to_wavenumber(
+        λ::Number,
+        λ_unit::Unitful.LengthUnits
+    ) -> Number
+
+Converts `λ` with length unit `λ_unit` into a wavenumber in units of cm⁻¹,
+but returns only a number-type.
+"""
+function wavelength_to_wavenumber(λ::Number, λ_unit::Unitful.LengthUnits)
+    unit_fac = 1 / (1.0 * λ_unit) |> u"cm^-1" |> ustrip
+    return 1 / λ * unit_fac
+end
+
+"""
+    wavelength_to_wavenumber(
+        λ_arr::AbstractArray{T},
+        λ_unit::Unitful.LengthUnits
+    ) -> AbstractArray{T}
+
+Converts an array of wavelengths `λ_arr` of some number-type `T` (no Unitfuls!) with a specified
+wavelength unit `λ_unit` and returns a newly allocated number-type array with the wavenumber
+values.
+"""
+function wavelength_to_wavenumber(λ_arr::AbstractArray{T}, λ_unit::Unitful.LengthUnits) where {T<:Number}
+    unit_fac = 1 / (1.0 * λ_unit) |> u"cm^-1" |> ustrip
+    out = similar(λ_arr)
+    
+    @inbounds for i in eachindex(λ_arr)
+        out[i] = 1 / λ_arr[i] * unit_fac
+    end
+
+    return out
+end
+
+
+"""
+    wavelength_to_wavenumber!(
+        ν_arr::AbstractArray{T1},
+        λ_arr::AbstractArray{T2}, 
+        λ_unit::Unitful.LengthUnits
+    )
+
+Converts an array of wavelengths `λ_arr` of some number-type `T` (no Unitfuls!) with a specified
+wavelength unit `λ_unit` and writes the results into `ν_arr`.
+"""
+function wavelength_to_wavenumber!(
+    ν_arr::AbstractArray{T1},
+    λ_arr::AbstractArray{T2}, 
+    λ_unit::Unitful.LengthUnits
+    ) where {T1<:Number, T2<:Number}
+
+    @assert size(ν_arr) == size(λ_arr)
+
+    unit_fac = 1 / (1.0 * λ_unit) |> u"cm^-1" |> ustrip
+    
+    @inbounds for i in eachindex(λ_arr)
+        ν_arr[i] = 1 / λ_arr[i] * unit_fac
+    end
+
+end

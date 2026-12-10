@@ -1068,7 +1068,6 @@ function _get_abscoaer_cross_section_value_at!(
 
     if !is_matched_ww
 
-
         @turbo for ww_idx in eachindex(ww)
 
             idx_l_ww = absco_ww_idx_left[ww_idx]
@@ -1090,10 +1089,10 @@ function _get_abscoaer_cross_section_value_at!(
             C2_12 *= one_minus_ww_d
             C2_22 *= one_minus_ww_d
 
-            C2_11 = spec_cross_section[idx_l_H2O, idx_p, idx_l_T, idx_r_ww] * ww_d
-            C2_21 = spec_cross_section[idx_r_H2O, idx_p, idx_l_T, idx_r_ww] * ww_d
-            C2_12 = spec_cross_section[idx_l_H2O, idx_p, idx_r_T, idx_r_ww] * ww_d
-            C2_22 = spec_cross_section[idx_r_H2O, idx_p, idx_r_T, idx_r_ww] * ww_d
+            C2_11 += spec_cross_section[idx_l_H2O, idx_p, idx_l_T, idx_r_ww] * ww_d
+            C2_21 += spec_cross_section[idx_r_H2O, idx_p, idx_l_T, idx_r_ww] * ww_d
+            C2_12 += spec_cross_section[idx_l_H2O, idx_p, idx_r_T, idx_r_ww] * ww_d
+            C2_22 += spec_cross_section[idx_r_H2O, idx_p, idx_r_T, idx_r_ww] * ww_d
 
             # then move on to get the interpolation in H2O and T
 
@@ -1116,7 +1115,7 @@ function _get_abscoaer_cross_section_value_at!(
 
     else
 
-        @turbo for ww_idx in eachindex(ww)
+        for ww_idx in eachindex(ww)
 
             idx_l_ww = absco_ww_idx_left[ww_idx]
 
@@ -1135,7 +1134,7 @@ function _get_abscoaer_cross_section_value_at!(
 
         end
 
-    end
+    end # end matched grid?
 
 end
 
@@ -1275,8 +1274,8 @@ function _get_abscoaer_cross_section_value_at!(
             C1_1 *= one_minus_ww_d
             C1_2 *= one_minus_ww_d
 
-            C1_1 = spec_cross_section[idx_p, idx_l_T, idx_r_ww] * ww_d
-            C1_2 = spec_cross_section[idx_p, idx_r_T, idx_r_ww] * ww_d
+            C1_1 += spec_cross_section[idx_p, idx_l_T, idx_r_ww] * ww_d
+            C1_2 += spec_cross_section[idx_p, idx_r_T, idx_r_ww] * ww_d
 
             # then move on to get the interpolation in T
             output[ww_idx] = one_minus_T_d * C1_1 + T_d * C1_2
@@ -1307,12 +1306,9 @@ function _get_abscoaer_cross_section_value_at!(
                 output[ww_idx] = 0
             end
 
-
         end
 
-    end
-
-
+    end # end matched ww grid?
 
 end
 
